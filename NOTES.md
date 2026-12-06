@@ -22,6 +22,18 @@ App — the game loop. a WHILE loop, not recursion (sorry, original repo 😅)
 
 if i can swap the CLI for a GUI without touching Game, the architecture "won"... 
 
+HangmanGame/
+├── words.txt
+├── NOTES.md
+└── hangman/
+    ├── __init__.py
+    ├── wordbank.py    # data layer
+    ├── game.py        # logic layer
+    ├── renderer.py    # view layer (step 3)
+    ├── app.py         # controller (step 4)
+    └── cli.py         # runnable entry point: python -m hangman.cli
+
+
 ### Sketches
 
 round flow:
@@ -87,4 +99,12 @@ gallows art stages:
 3. scoring + difficulties
 
 4. the pretty stuff (tkinter)
+
+
+
+## decisions
+
+- invalid input (multi-char, non a-z): NO miss penalty, renderer warns visibly. 
+
+
 
