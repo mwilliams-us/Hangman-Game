@@ -40,7 +40,7 @@ def guess(letter):
     if "secret_word" not in session:
         return redirect(url_for("new"))
     game = current_game()
-    outcome = current_game()
+    outcome = game.guess(letter)
     save_game(game)
     session["last_outcome"] = outcome.name
     return redirect(url_for("home"))
