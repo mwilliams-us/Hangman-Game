@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hangman</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; text-align: center;
+           max-width: 480px; margin: 0 auto; padding: 16px; }
+    pre { font-size: 14px; line-height: 1.2; }
+    .word { font-size: 2rem; letter-spacing: 8px; margin: 12px; font-weight: bold; }
+    .board a { display: inline-block; width: 44px; height: 44px; line-height: 44px;
+                margin: 3px; border: 1px solid #999; border-radius: 8px;
+                font-size: 1.1rem; text-decoration: none; color: #000; }
+    .misses a { background: #eee; color: #bbb; pointer-events: none; }
+    .msg { min-height: 1.5em; font-size: 1.1rem; margin: 8px; }
+    button { font-size: 1rem; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Hangman</h1>
+  <pre>{{ gallow }}</pre>
+  <div class="word">{{ game.revealed }}</div>
+  {% if outcome %}
+    <div class="msg">
+      {% if outcome == "CORRECT" %} ✓ Nice!
+      {% elif outcome == "MISS" %} ✗ Nope!
+      {% elif outcome == "REPEAT" %} ! Already tried that
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if game.is_won() or game.is_lost() %}
+    <p>{{ "🎉 You won! It was " if game.is_won() else "💀 Out of guesses! It was " }}{{ game.secret_word|upper }}</p>
+    <button onclick="location.href='/new?difficulty=easy'">Easy</button>
+    <button onclick="location.href='/new?difficulty=medium'">Medium</button>
+    <button onclick="location.href='/new?difficulty=hard'">Hard</button>
+  {% else %}
+    <div class="board misses">
+      {% for l in game.missed_letters %}<a>{{ l }}</a>{% endfor %}
+    </div>
+    <p>Guesses left: {{ game.misses_left }}</p>
+    <div class="board">
+      {% for l in game.available_letters %}
+        <a href="/guess/{{ l }}">{{ l }}</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</body>
+</html>
