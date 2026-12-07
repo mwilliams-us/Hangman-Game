@@ -54,5 +54,5 @@ def home():
         "game.html",
         game=game,
         outcome=session.pop("last_outcome", None),
-        gallow=CliRenderer.GALLOWS[len(game.missed_letters)],
+        gallow=CliRenderer.GALLOWS[min(len(game.missed_letters),len(CliRenderer.GALLOWS)-1)],
     )
