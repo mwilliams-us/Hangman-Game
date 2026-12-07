@@ -41,7 +41,7 @@ class Game:
         return set(self.secret_word) <= self.hit_letters
 
     def is_lost(self) -> bool:
-        return not self.is_lost() and self.missed_letters <= 0
+        return not self.is_won() and self.misses_left <= 0
 
     def guess(self, letter: str) -> GuessOutcome:
         letter = letter.strip().lower()
